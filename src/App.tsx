@@ -8,6 +8,7 @@ import CountdownPage from './pages/CountdownPage'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import MapPage from './pages/MapPage'
+import MomentFormPage from './pages/MomentFormPage'
 import MomentPage from './pages/MomentPage'
 
 /** During the anniversary week, only the anniversary experience exists. */
@@ -29,7 +30,9 @@ export default function App() {
           {/* Stays reachable after the anniversary week, just not the star of the show. */}
           <Route path="anniversary" element={<AnniversaryPage />} />
           <Route element={<RegularOnly />}>
+            <Route path="moments/new" element={<MomentFormPage />} />
             <Route path="moments/:id" element={<MomentPage />} />
+            <Route path="moments/:id/edit" element={<MomentFormPage />} />
             <Route path="countdown" element={<CountdownPage />} />
             <Route path="bucket-list" element={<BucketListPage />} />
             <Route path="map" element={<MapPage />} />

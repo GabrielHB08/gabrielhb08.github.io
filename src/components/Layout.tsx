@@ -1,21 +1,20 @@
 import { NavLink, Outlet } from 'react-router'
-import { useAuth } from '../lib/auth'
 import { useSiteMode } from '../lib/mode'
 
 const REGULAR_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/countdown', label: 'Countdown' },
-  { to: '/bucket-list', label: 'Bucket list' },
+  { to: '/bucket-list', label: 'List' },
   { to: '/map', label: 'Map' },
 ]
 
 /**
- * Logged-in shell. The nav is a bottom bar on iPhone and a floating pill on laptop
- * (see .nav in global.css). During the anniversary week there is no nav at all.
+ * Logged-in shell. The nav is a floating text pill: bottom center on iPhone, top center on
+ * laptop (see .nav in global.css). During the anniversary week there is no nav at all.
+ * Log out lives at the bottom of the home page.
  */
 export default function Layout() {
   const mode = useSiteMode()
-  const { signOut } = useAuth()
 
   return (
     <div className="app">
@@ -29,9 +28,6 @@ export default function Layout() {
               {link.label}
             </NavLink>
           ))}
-          <button type="button" className="nav-link" onClick={signOut}>
-            Log out
-          </button>
         </nav>
       )}
     </div>

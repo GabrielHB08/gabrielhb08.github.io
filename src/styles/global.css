@@ -30,6 +30,12 @@ body {
   min-height: 100%;
 }
 
+/* Same color as the page, so the strips behind the iPhone clock and home bar (and the
+   rubber-band overscroll) blend in instead of showing white. */
+html {
+  background: var(--pink-50);
+}
+
 body {
   font-family: var(--font-body);
   color: var(--ink);
@@ -49,21 +55,39 @@ h3 {
   color: var(--ink-muted);
 }
 
-/* Gently animated pink gradient (login now, hero later). */
+/* Gently animated pink gradient (login and hero).
+   Two layers: on top, a still fade to the page color at the top and bottom edges; below,
+   the drifting pastel gradient. Safari paints the strips behind the clock and its toolbar
+   in one flat color (the html background), so fading the edges into that same color makes
+   the gradient run seamlessly into them. */
 .gradient-bg,
 .login {
-  background: linear-gradient(135deg, var(--pink-100), var(--peach-100), var(--lilac-100), var(--pink-200));
-  background-size: 300% 300%;
+  background:
+    linear-gradient(
+      to bottom,
+      var(--pink-50) 0%,
+      rgba(255, 246, 249, 0) 22%,
+      rgba(255, 246, 249, 0) 78%,
+      var(--pink-50) 100%
+    ),
+    linear-gradient(135deg, var(--pink-100), var(--peach-100), var(--lilac-100), var(--pink-200));
+  background-size:
+    100% 100%,
+    300% 300%;
   animation: drift 18s ease-in-out infinite;
 }
 
 @keyframes drift {
   0%,
   100% {
-    background-position: 0% 50%;
+    background-position:
+      0 0,
+      0% 50%;
   }
   50% {
-    background-position: 100% 50%;
+    background-position:
+      0 0,
+      100% 50%;
   }
 }
 
@@ -80,7 +104,7 @@ h3 {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 24px 16px;
+  padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
 }
 
 .login-card {
@@ -150,35 +174,39 @@ h3 {
 }
 
 .page {
-  padding: 24px 16px calc(var(--nav-height) + 24px + env(safe-area-inset-bottom));
+  padding: calc(24px + env(safe-area-inset-top)) 16px calc(var(--nav-height) + 24px + env(safe-area-inset-bottom));
 }
 
-/* iPhone: nav bar at the bottom, in thumb reach. */
+/* Floating frosted pill of short words. iPhone: bottom center, in thumb reach and sitting
+   just above Safari's own toolbar. Laptop: top center (see the media query below). */
 .nav {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 10;
   display: flex;
-  justify-content: space-around;
-  align-items: center;
-  height: calc(var(--nav-height) + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
+  gap: 2px;
+  padding: 5px;
   background: var(--surface);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
 }
 
 .nav-link {
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
   text-decoration: none;
-  background: none;
-  border: 0;
-  padding: 8px 10px;
+  padding: 8px 14px;
   border-radius: var(--radius-pill);
-  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .nav-link.active {
@@ -186,7 +214,7 @@ h3 {
   background: var(--pink-100);
 }
 
-/* Laptop: small floating pill at the top. */
+/* Laptop: the same pill at the top. */
 @media (min-width: 768px) {
   .page {
     padding: calc(var(--nav-height) + 40px) 40px 40px;
@@ -197,14 +225,409 @@ h3 {
   .nav {
     top: 16px;
     bottom: auto;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    height: auto;
-    gap: 4px;
-    padding: 6px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    box-shadow: var(--shadow);
   }
+}
+
+.logout {
+  display: block;
+  margin: 48px auto 0;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Shared bits ---------- */
+
+.back-link {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.button {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button-soft {
+  background: var(--pink-100);
+  color: var(--ink);
+}
+
+.button-small {
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+.button-danger {
+  background: none;
+  color: #b4536f;
+  border: 1px solid rgba(180, 83, 111, 0.3);
+}
+
+.form-error {
+  margin: 0;
+  color: #b4536f;
+  font-size: 0.95rem;
+}
+
+/* Floating "+" above the iPhone nav; bottom-right on laptop. */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: calc(var(--nav-height) + 16px + env(safe-area-inset-bottom));
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--pink-300);
+  box-shadow: var(--shadow);
+}
+
+/* The plus is drawn with two bars so it sits exactly in the middle (a "+" text glyph
+   doesn't, because fonts place it differently). */
+.fab::before,
+.fab::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: white;
+  transform: translate(-50%, -50%);
+}
+
+.fab::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+@media (min-width: 768px) {
+  .fab {
+    bottom: 32px;
+    right: 32px;
+  }
+}
+
+/* ---------- Home: hero + montage ---------- */
+
+.hero {
+  min-height: 70dvh;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  padding: calc(48px + env(safe-area-inset-top)) 24px 48px;
+  text-align: center;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 4rem);
+}
+
+.hero-message {
+  margin: 0 auto;
+  max-width: 32ch;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--ink-muted);
+}
+
+.montage-page {
+  padding-top: 32px;
+}
+
+.month + .month {
+  margin-top: 32px;
+}
+
+.month-label {
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+  color: var(--ink-muted);
+}
+
+.masonry {
+  columns: 1;
+  column-gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .montage-page {
+    padding-top: 40px;
+  }
+
+  .masonry {
+    columns: 3;
+  }
+}
+
+.moment-card {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: white;
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+}
+
+.moment-card-photo {
+  background: var(--pink-100);
+}
+
+.moment-card-photo img,
+.album-thumb img,
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.moment-card-text {
+  padding: 12px 16px 14px;
+}
+
+.moment-card-text h3 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.moment-card-text p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 48px 0;
+}
+
+/* ---------- Moment album ---------- */
+
+.moment-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.moment-header h1 {
+  margin: 16px 0 4px;
+}
+
+.moment-header p {
+  margin: 0;
+}
+
+.moment-description {
+  margin-top: 12px !important;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.album-grid {
+  margin-top: 24px;
+  columns: 2;
+  column-gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .album-grid {
+    columns: 4;
+    column-gap: 12px;
+  }
+}
+
+.album-thumb {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--pink-100);
+  cursor: zoom-in;
+  break-inside: avoid;
+}
+
+/* Full-screen viewer */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(30, 20, 26, 0.96);
+}
+
+.viewer-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.viewer-track::-webkit-scrollbar {
+  display: none;
+}
+
+.viewer-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.viewer-slide img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.viewer-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.viewer-close {
+  font: inherit;
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* ---------- Add / edit form ---------- */
+
+.form-page {
+  max-width: 640px;
+}
+
+.form-page h1 {
+  margin: 16px 0 8px;
+}
+
+.moment-form {
+  display: grid;
+  gap: 16px;
+}
+
+.field textarea {
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  resize: vertical;
+}
+
+.field textarea:focus {
+  outline: 2px solid var(--pink-300);
+  outline-offset: 1px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .photo-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.photo-tile {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--pink-100);
+}
+
+.photo-tile.is-cover {
+  outline: 3px solid var(--pink-300);
+  outline-offset: -3px;
+}
+
+.tile-action {
+  position: absolute;
+  top: 4px;
+  font: inherit;
+  font-size: 0.8rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink);
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.tile-cover {
+  left: 4px;
+}
+
+.tile-remove {
+  right: 4px;
+  width: 26px;
+  padding: 4px 0;
+}
+
+.location-field {
+  position: relative;
+}
+
+.location-results {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.location-results button {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.location-results button:hover {
+  background: var(--pink-50);
 }

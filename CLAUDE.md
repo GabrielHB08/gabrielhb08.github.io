@@ -10,8 +10,10 @@ The repo is PUBLIC. Personal context lives in `CLAUDE.local.md` (gitignored).
   The repo holds only layout, styling, animations and logic.
   Exception: the anniversary window dates (Dec 10–17) may be hardcoded; user OK'd it.
 - **Never ask for or handle the real users' passwords.** The user creates both real accounts
-  himself in the Supabase dashboard. Claude tests only with the throwaway test account; its
-  login lives in a gitignored local file.
+  himself in the Supabase dashboard. Testing uses only the throwaway test account (username
+  `test`); its login lives in the gitignored `test-account.local.md`. Claude does not type
+  passwords into the site (they go to Supabase, a non-local host): the user signs in to the
+  test account in the browser pane, then Claude tests from that session.
 - **Everything sits behind login.** A logged-out visitor sees only a neutral, pretty login
   screen: no names, no photos, nothing personal.
 - Ask the user before making decisions not covered here. He prefers being asked over guessing.
@@ -73,8 +75,13 @@ Exactly two layouts: **iPhone** (primary for viewing and uploading) and **laptop
    - Regular mode: full-screen pastel hero (photo collage + messages shown in **random**
      order), then on scroll it
      transitions into a montage of moments (masonry, grouped by month/year, newest first).
+   - Montage: **one card per moment** (cover photo + title + date); tap opens the album.
 2. **Moment (album)**: a trip/event with multiple photos, title, date, location and a short
-   description. Swipeable gallery on iPhone.
+   description. Swipeable gallery on iPhone. Photos ordered **by date taken** (no manual
+   reordering); the cover photo is selectable.
+   - Adding a moment is **photos first**: pick photos, the date is prefilled from the
+     earliest date taken but stays **editable** (photo dates can be wrong), then title,
+     location and description.
 3. **Countdown**: events (birthdays, holidays, trips, anything); live countdowns, soonest
    first; `repeats_yearly` events compute their next occurrence.
 4. **Bucket list**: things to do together; check off, optionally link to the moment it became.
@@ -144,10 +151,22 @@ Most tables also have id (uuid), created_by (→ profiles) and created_at.
   placeholder pastel CSS, `deploy.yml` + `keep-supabase-awake.yml` workflows (need repo
   variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`), Supabase CLI as a dev
   dependency (`npm run db:push`). Layout: `src/{lib,components,pages,styles}`.
+- Moments + uploads built on branch `feature/moments-uploads` (Nov 22): photo processing
+  in `src/lib/photos.ts` (heic-to lazy-loaded, exifr, canvas resize), data in
+  `src/lib/moments.ts`, signed URLs in `src/lib/storage.ts`, pages `HomePage`, `MomentPage`
+  (scroll-snap viewer), `MomentFormPage` (/moments/new, /moments/:id/edit). Photos order:
+  taken_at, then sort_order (pick order). Tested end to end on localhost with generated
+  JPEGs, and by the user on his iPhone over Wi-Fi (worked well).
+- Installable web app: `public/manifest.webmanifest`, icons in `public/` (generated: white
+  heart on the pastel gradient), `black-translucent` status bar, safe-area padding on
+  `.page`, `.hero`, `.login`; `html` background matches the page.
+- DB types: `src/lib/database.types.ts`, regenerate with `npm run db:types` after migrations.
 - On Windows the agent's shells may not see Node on PATH; reload PATH from the registry
   and call `npm.cmd` / `npx.cmd` in PowerShell.
 - Node.js LTS installed on the user's Windows laptop (via winget).
 - Supabase project created: URL `https://lprdmfeandijaohzoytr.supabase.co` (the publishable
   key goes in `.env.local` and repo vars, not here). CLI is linked; initial schema migration
   applied (Nov 5). CLI v3 targets the local stack by default: always pass `--remote`
-  (the `db:push` / `db:status` npm scripts do). No accounts yet.
+  (the `db:push` / `db:status` npm scripts do). Three accounts created with profiles
+  (builder, partner, `test`). Live at https://gabrielhb08.github.io since Nov 22 (login page
+  only; other pages are placeholders).
