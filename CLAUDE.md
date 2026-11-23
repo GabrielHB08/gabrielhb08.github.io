@@ -8,28 +8,51 @@ The repo is PUBLIC. Personal context lives in `CLAUDE.local.md` (gitignored).
 - **No personal content in the repo.** No names, messages, letters, photos, dates or captions
   in code, JSON or assets. All content lives in Supabase and is fetched after login.
   The repo holds only layout, styling, animations and logic.
+  Exception: the anniversary window dates (Dec 10–17) may be hardcoded; user OK'd it.
+- **Never ask for or handle the real users' passwords.** The user creates both real accounts
+  himself in the Supabase dashboard. Claude tests only with the throwaway test account; its
+  login lives in a gitignored local file.
 - **Everything sits behind login.** A logged-out visitor sees only a neutral, pretty login
   screen: no names, no photos, nothing personal.
 - Ask the user before making decisions not covered here. He prefers being asked over guessing.
 
 ## Stack
-- **Frontend:** React + Vite (user knows React well). React Router; refreshing a deep link on
-  GitHub Pages 404s, so use the `404.html` copy trick (or HashRouter).
+- **Frontend:** React + Vite + **TypeScript**, npm (user knows React well). React Router with
+  **BrowserRouter** (clean URLs, no `#`); refreshing a deep link on GitHub Pages 404s, so
+  copy `index.html` to `404.html` at build time.
+- **Language:** English only.
+- **Public metadata:** tab title "Our time together"; add `noindex` (keeps it off search
+  engines, doesn't affect access).
 - **Animation:** Motion (formerly Framer Motion) for scroll-driven effects.
 - **Styling:** plain CSS with variables. Soft, pastel look; pink gradient background
   (gently animated) on the hero. Not bold.
 - **Backend:** Supabase (Auth + Postgres + Storage), free plan.
-  - Two accounts only, created in the dashboard; public sign-ups disabled.
-  - Email + **password** login (no magic links; an email could spoil the surprise).
+  - Two real accounts plus one throwaway **test account** (user can access it too), all
+    created in the dashboard with "auto-confirm" (no emails sent); public sign-ups disabled.
+  - **Password** login with a short **username** that maps to the user's real email
+    (no magic links; an email could spoil the surprise). The mapping lives in Supabase: a
+    database function callable before login that returns the email for an exact username.
+    Emails never appear in the repo.
   - Row Level Security on every table: only authenticated users can read or write.
-    Both users can create, edit and delete everything.
+    Both users can create, edit and delete everything, **except anniversary content**
+    (`anniversary_items`, `anniversary_slides`): read-only for everyone but the builder.
+  - Project created with Data API on, "automatically expose new tables" **off** and
+    "automatic RLS" **on**: every migration must explicitly `grant` table/function
+    privileges to `authenticated` (and `anon` only for the username lookup), and enable RLS.
+  - Schema managed as SQL migrations in the repo (Supabase CLI). User is new to Supabase:
+    explain steps and walk through dashboard actions.
   - Photos in a **private** bucket, shown via signed URLs.
   - The anon key in frontend code is fine (public by design); RLS is the real protection.
   - Free projects pause after 7 days of inactivity: add a scheduled GitHub Action that
     pings the project every few days.
-- **Deploy:** GitHub Actions builds with Vite and deploys to Pages on every push to `main`.
-  Supabase URL and anon key come from repo secrets/vars at build time.
-- **Map:** Leaflet with free tiles (pick a soft/pastel tile style).
+- **Deploy:** GitHub Actions builds with Vite and deploys to Pages on every push to `main`
+  (replaces the old Jekyll workflow). Supabase URL and anon key come from repo
+  secrets/vars at build time.
+- **Workflow:** work on branches, merge to `main` to go live. Preview locally with
+  `npm run dev` (also on the iPhone over home Wi-Fi). No hosted per-branch previews.
+- **Map:** Leaflet with CARTO Positron/Voyager tiles (free, no key). Geocoding via
+  OpenStreetMap Nominatim.
+- **Time zones:** countdowns use the viewer's device time zone (users live in different ones).
 
 ## Devices
 Exactly two layouts: **iPhone** (primary for viewing and uploading) and **laptop**.
@@ -47,7 +70,8 @@ Exactly two layouts: **iPhone** (primary for viewing and uploading) and **laptop
 
 ## Pages
 1. **Home**: date-gated (see Anniversary mode).
-   - Regular mode: full-screen pastel hero (photo collage + messages), then on scroll it
+   - Regular mode: full-screen pastel hero (photo collage + messages shown in **random**
+     order), then on scroll it
      transitions into a montage of moments (masonry, grouped by month/year, newest first).
 2. **Moment (album)**: a trip/event with multiple photos, title, date, location and a short
    description. Swipeable gallery on iPhone.
@@ -71,20 +95,34 @@ Exactly two layouts: **iPhone** (primary for viewing and uploading) and **laptop
   - favorite moments together
   - things I'm looking forward to
   - trips taken
-- A one-time welcome animation on each user's first login during the window.
+- Anniversary slides and items play in a **fixed order** (`sort_order`).
+- **2026 only.** After Dec 17 the anniversary experience stays reachable (e.g. a small link
+  or page), but it is no longer the star of the show.
+- A one-time welcome animation on each user's first login during the window
+  (Claude proposes a few options when we get there).
 - Build a way to preview both modes before launch (e.g. a `?preview=anniversary` /
   `?preview=regular` override that only works when logged in).
 
-## Data model (draft; refine before creating tables)
-- `moments`: id, title, description, date, location_name, lat, lng, cover_photo_id, created_by, created_at
-- `moment_photos`: id, moment_id, photo_path, thumb_path, taken_at, sort_order
-- `events`: id, title, date, category, repeats_yearly, emoji, notes
-- `bucket_items`: id, title, notes, done, done_on, moment_id (nullable)
-- `messages`: id, text, sort_order (hero messages in regular mode)
-- `anniversary_items`: id, section (`letter` | `reason` | `favorite_moment` |
-  `looking_forward` | `trip`), title, body, photo_path, sort_order
-- `anniversary_slides`: id, photo_path, caption, sort_order
-- `profiles`: id (= auth user), display_name, first_seen_anniversary_at
+## Data model (agreed; source of truth is `supabase/migrations/`)
+Most tables also have id (uuid), created_by (→ profiles) and created_at.
+- `profiles`: id (= auth user), username (unique, lowercase), display_name, is_builder,
+  first_seen_anniversary_at. Rows are inserted by hand in the SQL editor (usernames never
+  go in the repo); users can only update their own display_name / first_seen flag.
+- `moments`: title, description, date (start date only), location_name, lat, lng, cover_photo_id
+- `moment_photos`: moment_id (cascade delete), photo_path, thumb_path, width, height
+  (for masonry layout without jumps), taken_at, sort_order
+- `events`: title, date, optional start_time, category (fixed enum: birthday | anniversary |
+  holiday | trip | other, each with its own color/icon), repeats_yearly, emoji, notes
+- `bucket_items`: title, notes, done, done_on, moment_id (nullable)
+- `messages`: text (hero messages, random order)
+- `anniversary_items`: section (`letter` | `reason` | `favorite_moment` | `looking_forward` |
+  `trip`), title, body, one photo_path, optional moment_id (reuse an existing moment),
+  sort_order
+- `anniversary_slides`: photo_path, caption, sort_order
+- Functions: `is_builder()`, `email_for_username(text)` (the only thing anon can call).
+- Storage: private bucket `photos` (JPEG/PNG/WebP, 5 MB max). `moments/…` writable by any
+  logged-in user; `anniversary/…` only by the builder. Deleting a row does NOT delete its
+  files: the frontend must remove storage objects too.
 
 ## Plan (launch Dec 10)
 | Week | Goal |
@@ -96,10 +134,20 @@ Exactly two layouts: **iPhone** (primary for viewing and uploading) and **laptop
 | Dec 3–9 | Map; full test on a real iPhone with a test account; fixes; final deploy |
 
 ## Open questions
-- Exact visual references (user is collecting Pinterest inspiration).
-- How the anniversary sections are laid out (one long scroll vs. chapters).
+- Exact visual references (user is collecting Pinterest inspiration). Until then, use a
+  placeholder pastel palette and font.- How the anniversary sections are laid out (one long scroll vs. chapters).
 - How she gets her password on Dec 10 (e.g. a card with a QR code to the site).
 
 ## Current state
-- Repo contains only a hello-world `index.html` used to test GitHub Pages; replace it with
-  the Vite app.
+- Scaffold done on branch `setup/foundation`: Vite + React + TS, BrowserRouter with
+  placeholder pages, username login, mode switch with `?preview=` (`src/lib/mode.ts`),
+  placeholder pastel CSS, `deploy.yml` + `keep-supabase-awake.yml` workflows (need repo
+  variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`), Supabase CLI as a dev
+  dependency (`npm run db:push`). Layout: `src/{lib,components,pages,styles}`.
+- On Windows the agent's shells may not see Node on PATH; reload PATH from the registry
+  and call `npm.cmd` / `npx.cmd` in PowerShell.
+- Node.js LTS installed on the user's Windows laptop (via winget).
+- Supabase project created: URL `https://lprdmfeandijaohzoytr.supabase.co` (the publishable
+  key goes in `.env.local` and repo vars, not here). CLI is linked; initial schema migration
+  applied (Nov 5). CLI v3 targets the local stack by default: always pass `--remote`
+  (the `db:push` / `db:status` npm scripts do). No accounts yet.

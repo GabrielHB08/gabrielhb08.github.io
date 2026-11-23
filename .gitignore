@@ -1,5 +1,23 @@
+# Dependencies and build output
 node_modules/
 dist/
+
+# Local settings and secrets (never commit)
 .env
 .env.local
+*.local
 CLAUDE.local.md
+test-account.local.md
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# Logs
+*.log
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
