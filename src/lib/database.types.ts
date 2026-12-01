@@ -353,6 +353,7 @@ export type Database = {
         | "favorite_moment"
         | "looking_forward"
         | "trip"
+        | "greeting"
       event_category: "birthday" | "anniversary" | "holiday" | "trip" | "other"
     }
     CompositeTypes: {
@@ -487,6 +488,7 @@ export const Constants = {
         "favorite_moment",
         "looking_forward",
         "trip",
+        "greeting",
       ],
       event_category: ["birthday", "anniversary", "holiday", "trip", "other"],
     },

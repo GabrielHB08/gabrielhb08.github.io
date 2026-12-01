@@ -2,6 +2,7 @@ import { Navigate, Outlet, Route, Routes } from 'react-router'
 import Layout from './components/Layout'
 import RequireAuth from './components/RequireAuth'
 import { useSiteMode } from './lib/mode'
+import AnniversaryEditPage from './pages/AnniversaryEditPage'
 import AnniversaryPage from './pages/AnniversaryPage'
 import BucketListPage from './pages/BucketListPage'
 import CountdownPage from './pages/CountdownPage'
@@ -29,6 +30,7 @@ export default function App() {
           <Route index element={<Home />} />
           {/* Stays reachable after the anniversary week, just not the star of the show. */}
           <Route path="anniversary" element={<AnniversaryPage />} />
+          <Route path="anniversary/edit" element={<AnniversaryEditPage />} />
           <Route element={<RegularOnly />}>
             <Route path="moments/new" element={<MomentFormPage />} />
             <Route path="moments/:id" element={<MomentPage />} />

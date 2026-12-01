@@ -7,6 +7,7 @@ export type SiteMode = 'anniversary' | 'regular'
 // The end is exclusive: Dec 18 00:00 Chicago time.
 const WINDOW_START = Date.parse('2026-12-10T06:00:00Z')
 const WINDOW_END = Date.parse('2026-12-18T06:00:00Z')
+export const ANNIVERSARY_END = WINDOW_END
 
 const PREVIEW_KEY = 'preview-mode'
 

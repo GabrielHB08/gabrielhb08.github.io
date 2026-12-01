@@ -46,7 +46,10 @@ The repo is PUBLIC. Personal context lives in `CLAUDE.local.md` (gitignored).
   - Photos in a **private** bucket, shown via signed URLs.
   - The anon key in frontend code is fine (public by design); RLS is the real protection.
   - Free projects pause after 7 days of inactivity: add a scheduled GitHub Action that
-    pings the project every few days.
+    pings the project every few days. (Done: `keep-supabase-awake.yml`, every 3 days,
+    confirmed running.) **Risk after launch:** GitHub disables scheduled workflows after
+    60 days without repo activity, which would let Supabase pause. Handle before Dec 10
+    (e.g. the workflow itself keeps the repo active), or at least remind the user.
 - **Deploy:** GitHub Actions builds with Vite and deploys to Pages on every push to `main`
   (replaces the old Jekyll workflow). Supabase URL and anon key come from repo
   secrets/vars at build time.
@@ -105,8 +108,15 @@ Exactly two layouts: **iPhone** (primary for viewing and uploading) and **laptop
 - Anniversary slides and items play in a **fixed order** (`sort_order`).
 - **2026 only.** After Dec 17 the anniversary experience stays reachable (e.g. a small link
   or page), but it is no longer the star of the show.
-- A one-time welcome animation on each user's first login during the window
-  (Claude proposes a few options when we get there).
+- A one-time welcome animation on each user's first login during the window: an
+  **envelope** that opens on tap; the card shows the builder's **greeting** (section
+  `greeting` in `anniversary_items`), "Come in" fades into the site.
+- Layout: **chapters** (cover, then one chapter per screen: letter, photos, reasons,
+  favorite moments, looking forward, trips; empty ones skipped), ←/dots/→ pill at the bottom.
+  Slideshow is **swipe only** (no auto-play).
+- Builder-only editor at `/anniversary/edit` (links at the bottom of the home page; before
+  Dec 10 only the builder sees them, after Dec 17 "Our anniversary" shows for both).
+  `?preview=anniversary&welcome=1` replays the envelope.
 - Build a way to preview both modes before launch (e.g. a `?preview=anniversary` /
   `?preview=regular` override that only works when logged in).
 
@@ -142,8 +152,7 @@ Most tables also have id (uuid), created_by (→ profiles) and created_at.
 
 ## Open questions
 - Exact visual references (user is collecting Pinterest inspiration). Until then, use a
-  placeholder pastel palette and font.- How the anniversary sections are laid out (one long scroll vs. chapters).
-- How she gets her password on Dec 10 (e.g. a card with a QR code to the site).
+  placeholder pastel palette and font.- How she gets her password on Dec 10 (e.g. a card with a QR code to the site).
 
 ## Current state
 - Scaffold done on branch `setup/foundation`: Vite + React + TS, BrowserRouter with
@@ -160,6 +169,10 @@ Most tables also have id (uuid), created_by (→ profiles) and created_at.
 - Installable web app: `public/manifest.webmanifest`, icons in `public/` (generated: white
   heart on the pastel gradient), `black-translucent` status bar, safe-area padding on
   `.page`, `.hero`, `.login`; `html` background matches the page.
+- Anniversary mode built on branch `feature/anniversary-mode` (Nov 30): `src/lib/anniversary.ts`,
+  `src/lib/profile.ts`, `AnniversaryPage`, `AnniversaryEditPage`, `EnvelopeWelcome` (Motion),
+  styles in `src/styles/anniversary.css`. Migration `20261130120000` adds the `greeting`
+  section. Tested end to end with the builder account and `__TEST` content (cleaned up).
 - DB types: `src/lib/database.types.ts`, regenerate with `npm run db:types` after migrations.
 - On Windows the agent's shells may not see Node on PATH; reload PATH from the registry
   and call `npm.cmd` / `npx.cmd` in PowerShell.

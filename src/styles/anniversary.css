@@ -1,0 +1,584 @@
+/* Anniversary chapters, envelope welcome, anniversary editor and the home footer. */
+
+/* ---------- Home footer ---------- */
+
+.home-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 48px;
+  font-size: 0.85rem;
+}
+
+.home-footer a {
+  color: var(--ink-muted);
+  text-underline-offset: 3px;
+}
+
+.home-footer .logout {
+  margin: 0;
+}
+
+/* ---------- Chapters ---------- */
+
+.anniversary {
+  min-height: 100dvh;
+  padding: calc(16px + env(safe-area-inset-top)) 20px calc(110px + env(safe-area-inset-bottom));
+}
+
+.anniversary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 32px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.chapter {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.cover {
+  min-height: calc(100dvh - 200px);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.cover-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 10vw, 4.5rem);
+  line-height: 1.1;
+}
+
+.cover-body {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  white-space: pre-line;
+}
+
+.chapter-number {
+  margin: 24px 0 4px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.chapter-title {
+  margin: 0 0 24px;
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  line-height: 1.15;
+}
+
+/* Prev / dots / next, floating at the bottom in thumb reach. */
+.chapter-nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow);
+}
+
+.chapter-arrow {
+  width: 40px;
+  height: 40px;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--ink);
+  background: var(--pink-100);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.chapter-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.chapter-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.chapter-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pink-200);
+  cursor: pointer;
+  transition:
+    width 0.25s,
+    background-color 0.25s;
+}
+
+.chapter-dot.is-active {
+  width: 20px;
+  border-radius: 4px;
+  background: var(--pink-300);
+}
+
+/* Letter */
+.letter-paper {
+  padding: 28px 24px;
+  background: #fffdfb;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 2px rgba(74, 58, 66, 0.06),
+    var(--shadow);
+}
+
+.letter-paper + .letter-paper {
+  margin-top: 20px;
+}
+
+.letter-title {
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+}
+
+.letter-body {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* Reasons */
+.reasons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.reason {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 18px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.reason-number {
+  flex: none;
+  min-width: 1.5em;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--pink-300);
+}
+
+.reason h3 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.reason p {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* Favorite moments, looking forward, trips */
+.item-cards {
+  display: grid;
+  gap: 20px;
+}
+
+.item-card {
+  overflow: hidden;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.item-card img {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  object-fit: cover;
+}
+
+.item-card-text {
+  padding: 16px 18px 18px;
+}
+
+.item-card-text h3 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+
+.item-card-text p {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.item-card-text .item-card-meta {
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+/* Slideshow (swipe only) */
+.slideshow-track {
+  display: flex;
+  margin: 0 -20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slideshow-track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  margin: 0;
+  padding: 0 20px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.slide img {
+  max-width: 100%;
+  max-height: 62dvh;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  object-fit: contain;
+}
+
+.slide figcaption {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.slideshow-count {
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* ---------- Envelope welcome ---------- */
+
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.welcome-hint {
+  position: absolute;
+  top: calc(18% + env(safe-area-inset-top));
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.envelope {
+  position: relative;
+  width: min(320px, 82vw);
+  aspect-ratio: 1.5;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.envelope-back,
+.envelope-front,
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.envelope-back {
+  z-index: 0;
+  border-radius: 8px;
+  background: #f6c9d8;
+  box-shadow: var(--shadow);
+}
+
+/* The front pocket: the whole front except a V-shaped opening at the top (where the
+   flap closes and the card comes out). The two shades hint at the folded side flaps. */
+.envelope-front {
+  z-index: 2;
+  border-radius: 8px;
+  background: linear-gradient(to right, #f8d1df 50%, #fad9e4 50%);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+  z-index: 4;
+  height: 62%;
+  transform-origin: top center;
+  background: linear-gradient(to bottom, #f3b8cc, #f6c9d8);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden;
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 56%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  background: var(--pink-300);
+  box-shadow: 0 2px 6px rgba(196, 120, 150, 0.35);
+  pointer-events: none;
+}
+
+.envelope-card {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  min-height: 88%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px 16px;
+  background: #fffdfb;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(196, 120, 150, 0.18);
+  color: var(--ink);
+  text-align: center;
+  cursor: default;
+}
+
+.envelope-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.envelope-body {
+  margin: 0;
+  max-height: 9em;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  white-space: pre-line;
+}
+
+.envelope-enter {
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+/* ---------- Anniversary editor ---------- */
+
+.editor {
+  max-width: 720px;
+}
+
+.editor h1 {
+  margin: 16px 0 8px;
+}
+
+.editor code {
+  font-size: 0.85em;
+}
+
+.editor-section {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.editor-section h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.editor-section > p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.editor-section > .button {
+  justify-self: start;
+}
+
+.editor-list {
+  display: grid;
+  gap: 12px;
+}
+
+.editor-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.editor-thumb {
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--pink-100);
+}
+
+.editor-thumb img,
+.editor-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.editor-caption,
+.field select {
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.editor-item {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.editor-item.is-new {
+  background: none;
+  border-style: dashed;
+}
+
+.editor-new-label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.editor-photo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.editor-photo img {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+}
+
+.editor-item-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.row-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.row-actions button {
+  width: 32px;
+  height: 32px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--pink-50);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.row-actions button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Heart rain (on "Begin") ---------- */
+
+.heart-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heart-drop {
+  position: absolute;
+  top: -40px;
+  opacity: 0;
+  animation-name: heart-fall;
+  animation-timing-function: cubic-bezier(0.3, 0.1, 0.6, 1);
+  animation-fill-mode: forwards;
+  filter: drop-shadow(0 2px 4px rgba(196, 120, 150, 0.25));
+}
+
+@keyframes heart-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sway), calc(100dvh + 60px), 0) rotate(var(--spin));
+  }
+}

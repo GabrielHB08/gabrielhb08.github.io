@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet, useLocation } from 'react-router'
 import { useSiteMode } from '../lib/mode'
 
 const REGULAR_LINKS = [
@@ -15,13 +15,16 @@ const REGULAR_LINKS = [
  */
 export default function Layout() {
   const mode = useSiteMode()
+  const { pathname } = useLocation()
+  // The anniversary chapters have their own bottom controls, so no main nav there.
+  const showNav = mode === 'regular' && pathname !== '/anniversary'
 
   return (
     <div className="app">
       <main className="app-main">
         <Outlet />
       </main>
-      {mode === 'regular' && (
+      {showNav && (
         <nav className="nav" aria-label="Main">
           {REGULAR_LINKS.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.to === '/'} className="nav-link">

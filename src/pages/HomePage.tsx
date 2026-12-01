@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '../lib/auth'
+import { ANNIVERSARY_END } from '../lib/mode'
+import { useProfile } from '../lib/profile'
 import { listMoments, monthLabel, formatDate, type MomentWithCover } from '../lib/moments'
 import { useSignedUrls } from '../lib/storage'
 import { supabase } from '../lib/supabase'
@@ -14,6 +16,8 @@ export default function HomePage() {
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState(false)
   const { signOut } = useAuth()
+  const profile = useProfile()
+  const anniversaryOver = Date.now() >= ANNIVERSARY_END
 
   useEffect(() => {
     listMoments()
@@ -76,9 +80,15 @@ export default function HomePage() {
           </section>
         ))}
 
-        <button type="button" className="logout" onClick={signOut}>
-          Log out
-        </button>
+        <div className="home-footer">
+          {/* Before the week only the builder sees these; afterwards the anniversary
+              stays reachable for both, but quietly. */}
+          {(profile?.is_builder || anniversaryOver) && <Link to="/anniversary">Our anniversary</Link>}
+          {profile?.is_builder && <Link to="/anniversary/edit">Edit anniversary</Link>}
+          <button type="button" className="logout" onClick={signOut}>
+            Log out
+          </button>
+        </div>
       </section>
 
       <Link to="/moments/new" className="fab" aria-label="Add a moment" />
