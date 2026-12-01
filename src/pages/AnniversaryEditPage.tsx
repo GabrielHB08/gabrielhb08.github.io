@@ -20,13 +20,20 @@ import { listMoments, type MomentWithCover } from '../lib/moments'
 import { useProfile } from '../lib/profile'
 import { removeFiles, useSignedUrls } from '../lib/storage'
 
-type ListSection = Exclude<AnniversarySection, 'greeting' | 'letter'>
+// 'trip' is no longer used: trips are part of "Favorite moments and trips".
+type ListSection = Exclude<AnniversarySection, 'greeting' | 'letter' | 'trip'>
 
 const LIST_SECTIONS: { section: ListSection; label: string; hint: string; title: boolean; photo: boolean; moment: boolean }[] = [
   { section: 'reason', label: 'Reasons I love you', hint: 'One reason per entry, shown as a numbered list.', title: false, photo: false, moment: false },
-  { section: 'favorite_moment', label: 'Favorite moments together', hint: 'Link a moment to reuse its photo, or add your own.', title: true, photo: true, moment: true },
+  {
+    section: 'favorite_moment',
+    label: 'Favorite moments and trips',
+    hint: 'Link a moment to reuse its photo, title, date and place, or add your own photo.',
+    title: true,
+    photo: true,
+    moment: true,
+  },
   { section: 'looking_forward', label: 'Things I’m looking forward to', hint: '', title: true, photo: true, moment: false },
-  { section: 'trip', label: 'Trips we’ve taken', hint: 'Link the trip’s moment to reuse its photo, title and date.', title: true, photo: true, moment: true },
 ]
 
 /** Builder-only editor for everything shown in anniversary mode. */

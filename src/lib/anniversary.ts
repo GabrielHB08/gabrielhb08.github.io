@@ -13,9 +13,8 @@ export const CHAPTERS = [
   { key: 'letter', title: 'A letter for you' },
   { key: 'slides', title: 'Our photos' },
   { key: 'reason', title: 'Reasons I love you' },
-  { key: 'favorite_moment', title: 'Favorite moments together' },
+  { key: 'favorite_moment', title: 'Favorite moments and trips' },
   { key: 'looking_forward', title: 'Things I’m looking forward to' },
-  { key: 'trip', title: 'Trips we’ve taken' },
 ] as const
 
 export type ChapterKey = (typeof CHAPTERS)[number]['key']
@@ -46,6 +45,9 @@ export async function loadAnniversary(): Promise<AnniversaryContent> {
   let greeting: AnniversaryItem | null = null
   for (const item of items.data) {
     if (item.section === 'greeting') greeting ??= item
+    // Trips were merged into favorite moments (migration 20261201120000); fold in any
+    // stragglers so nothing is ever hidden.
+    else if (item.section === 'trip') grouped.favorite_moment.push(item)
     else grouped[item.section].push(item)
   }
 

@@ -102,9 +102,8 @@ Exactly two layouts: **iPhone** (primary for viewing and uploading) and **laptop
   - a long letter
   - a photo slideshow
   - reasons I love you
-  - favorite moments together
+  - favorite moments and trips (one combined section)
   - things I'm looking forward to
-  - trips taken
 - Anniversary slides and items play in a **fixed order** (`sort_order`).
 - **2026 only.** After Dec 17 the anniversary experience stays reachable (e.g. a small link
   or page), but it is no longer the star of the show.
@@ -112,7 +111,8 @@ Exactly two layouts: **iPhone** (primary for viewing and uploading) and **laptop
   **envelope** that opens on tap; the card shows the builder's **greeting** (section
   `greeting` in `anniversary_items`), "Come in" fades into the site.
 - Layout: **chapters** (cover, then one chapter per screen: letter, photos, reasons,
-  favorite moments, looking forward, trips; empty ones skipped), ←/dots/→ pill at the bottom.
+  **favorite moments and trips** (one combined chapter, section `favorite_moment`; the
+  `trip` enum value is unused since Dec 1), looking forward; empty ones skipped), ←/dots/→ pill at the bottom.
   Slideshow is **swipe only** (no auto-play).
 - Builder-only editor at `/anniversary/edit` (links at the bottom of the home page; before
   Dec 10 only the builder sees them, after Dec 17 "Our anniversary" shows for both).
