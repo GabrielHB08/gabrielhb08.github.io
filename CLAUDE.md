@@ -113,7 +113,8 @@ Exactly two layouts: **iPhone** (primary for viewing and uploading) and **laptop
 - Layout: **chapters** (cover, then one chapter per screen: letter, photos, reasons,
   **favorite moments and trips** (one combined chapter, section `favorite_moment`; the
   `trip` enum value is unused since Dec 1), looking forward; empty ones skipped), ←/dots/→ pill at the bottom.
-  Slideshow is **swipe only** (no auto-play).
+  Slideshow is **swipe only** (no auto-play). "Looking forward" notes are **scattered**
+  (seeded random tilt/width/offset per item, stable between visits), not a list.
 - Builder-only editor at `/anniversary/edit` (links at the bottom of the home page; before
   Dec 10 only the builder sees them, after Dec 17 "Our anniversary" shows for both).
   `?preview=anniversary&welcome=1` replays the envelope.

@@ -205,7 +205,7 @@
   white-space: pre-line;
 }
 
-/* Favorite moments, looking forward, trips */
+/* Favorite moments and trips */
 .item-cards {
   display: grid;
   gap: 20px;
@@ -580,5 +580,78 @@
   100% {
     opacity: 0;
     transform: translate3d(var(--sway), calc(100dvh + 60px), 0) rotate(var(--spin));
+  }
+}
+
+/* ---------- Looking forward: scattered notes ---------- */
+
+/* Phone: one loose column; each note has its own width, sideways drift and tilt.
+   Laptop: notes wrap freely across a wider area than the other chapters. */
+.scatter {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0 24px;
+}
+
+.scatter-note {
+  position: relative;
+  width: var(--w);
+  margin-left: calc((100% - var(--w)) * var(--x));
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(74, 58, 66, 0.06),
+    var(--shadow);
+  font-size: calc(1rem * var(--size));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scatter-note + .scatter-note {
+  margin-top: 14px;
+}
+
+.scatter-note img {
+  display: block;
+  width: 100%;
+  max-height: 34vh;
+  object-fit: cover;
+}
+
+.scatter-note-text {
+  padding: 14px 16px 16px;
+}
+
+.scatter-note h3 {
+  margin: 0 0 4px;
+  font-size: 1.15em;
+  line-height: 1.25;
+}
+
+.scatter-note p {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+@media (min-width: 768px) {
+  .scatter {
+    position: relative;
+    left: 50%;
+    width: min(1100px, calc(100vw - 40px));
+    translate: -50% 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 56px 40px;
+  }
+
+  .scatter-note,
+  .scatter-note + .scatter-note {
+    width: var(--w-wide);
+    margin: 0;
+    translate: var(--dx) var(--dy);
   }
 }

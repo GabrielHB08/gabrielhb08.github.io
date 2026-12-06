@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import EnvelopeWelcome from '../components/EnvelopeWelcome'
 import HeartRain from '../components/HeartRain'
@@ -190,6 +190,7 @@ function ChapterBody({ chapterKey, content }: { chapterKey: ChapterKey; content:
   const items = content.items[chapterKey]
   if (chapterKey === 'letter') return <Letter items={items} />
   if (chapterKey === 'reason') return <Reasons items={items} />
+  if (chapterKey === 'looking_forward') return <ScatteredNotes items={items} />
   return <ItemCards items={items} moments={content.moments} />
 }
 
@@ -257,6 +258,65 @@ function ItemCards({ items, moments }: { items: AnniversaryItem[]; moments: Anni
                   {moment.location_name && ` · ${moment.location_name}`}
                 </p>
               )}
+              {item.body && <p>{item.body}</p>}
+            </div>
+          </motion.article>
+        )
+      })}
+    </div>
+  )
+}
+
+const NOTE_TINTS = ['#ffffff', '#fff1f5', '#fdf0e6', '#f4eefb', '#fffaf0']
+
+/** Small seeded random numbers from a string, so each note keeps its spot between visits. */
+function seeded(id: string) {
+  let h = 2166136261
+  for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507)
+    h = Math.imul(h ^ (h >>> 13), 3266489909)
+    h ^= h >>> 16
+    return (h >>> 0) / 4294967296
+  }
+}
+
+/**
+ * "Things I'm looking forward to": the same cards, but scattered at odd angles, sizes and
+ * offsets, like notes dropped on a table. Tap one to straighten it.
+ */
+function ScatteredNotes({ items }: { items: AnniversaryItem[] }) {
+  const urls = useSignedUrls(items.map((item) => item.photo_path))
+  return (
+    <div className="scatter">
+      {items.map((item, i) => {
+        const rand = seeded(item.id)
+        // Alternate the lean so neighbours tip opposite ways, then vary the amount.
+        const rotate = (i % 2 ? 1 : -1) * (2 + rand() * 6)
+        const style = {
+          '--w': `${52 + rand() * 30}%`,
+          '--x': rand().toFixed(3),
+          '--w-wide': `${210 + Math.round(rand() * 120)}px`,
+          '--dy': `${Math.round(rand() * 90 - 45)}px`,
+          '--dx': `${Math.round(rand() * 70 - 35)}px`,
+          '--size': (0.95 + rand() * 0.25).toFixed(2),
+          background: NOTE_TINTS[Math.floor(rand() * NOTE_TINTS.length)],
+        } as CSSProperties
+        return (
+          <motion.article
+            key={item.id}
+            className="scatter-note"
+            style={style}
+            initial={{ opacity: 0, scale: 0.85, rotate: rotate * 2 }}
+            whileInView={{ opacity: 1, scale: 1, rotate }}
+            whileTap={{ rotate: 0, scale: 1.04, zIndex: 5 }}
+            whileHover={{ rotate: 0, scale: 1.04, zIndex: 5 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ type: 'spring', stiffness: 140, damping: 16, delay: Math.min(i, 4) * 0.07 }}
+          >
+            {item.photo_path && urls[item.photo_path] && <img src={urls[item.photo_path]} alt="" loading="lazy" />}
+            <div className="scatter-note-text">
+              {item.title && <h3>{item.title}</h3>}
               {item.body && <p>{item.body}</p>}
             </div>
           </motion.article>
