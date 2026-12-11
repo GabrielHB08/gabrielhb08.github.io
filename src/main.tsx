@@ -6,6 +6,7 @@ import { AuthProvider } from './lib/auth'
 import './styles/global.css'
 import './styles/anniversary.css'
 import './styles/countdown.css'
+import './styles/bucket.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

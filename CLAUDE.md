@@ -92,6 +92,9 @@ Exactly two layouts: **iPhone** (primary for viewing and uploading) and **laptop
    emoji optional. Past one-time events go to a collapsed "Past events" section.
    Add/edit at `/countdown/new`, `/countdown/:id/edit`.
 4. **Bucket list**: things to do together; check off, optionally link to the moment it became.
+   Checklist rows, quick-add box at the top (newest first), tap an item to edit inline.
+   Check-off plays a heart burst, then the item moves to "Done" with `done_on` (editable).
+   Linked moment (picked from existing ones) shows its cover; tapping it opens the moment.
 5. **Map**: pins for moments with a location; tapping a pin opens the moment.
 6. **Manage**: add/edit/delete moments, photos, events, bucket items, messages (logged-in UI,
    e.g. "+ Add" buttons, not necessarily a separate page).
