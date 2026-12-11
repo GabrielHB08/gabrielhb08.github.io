@@ -6,6 +6,7 @@ import AnniversaryEditPage from './pages/AnniversaryEditPage'
 import AnniversaryPage from './pages/AnniversaryPage'
 import BucketListPage from './pages/BucketListPage'
 import CountdownPage from './pages/CountdownPage'
+import EventFormPage from './pages/EventFormPage'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import MapPage from './pages/MapPage'
@@ -36,6 +37,8 @@ export default function App() {
             <Route path="moments/:id" element={<MomentPage />} />
             <Route path="moments/:id/edit" element={<MomentFormPage />} />
             <Route path="countdown" element={<CountdownPage />} />
+            <Route path="countdown/new" element={<EventFormPage />} />
+            <Route path="countdown/:id/edit" element={<EventFormPage />} />
             <Route path="bucket-list" element={<BucketListPage />} />
             <Route path="map" element={<MapPage />} />
           </Route>

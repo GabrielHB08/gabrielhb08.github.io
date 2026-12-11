@@ -1,0 +1,196 @@
+/* Countdown page and the event form. */
+
+/* Category tints: --tint is the card wash, --accent the chip and numbers. */
+.cat-birthday {
+  --tint: #fff0f5;
+  --accent: #e58fae;
+}
+.cat-anniversary {
+  --tint: #fde6ea;
+  --accent: #d9788f;
+}
+.cat-holiday {
+  --tint: #eaf7f0;
+  --accent: #6fb594;
+}
+.cat-trip {
+  --tint: #e8f2fb;
+  --accent: #6fa3d1;
+}
+.cat-other {
+  --tint: #f2eefc;
+  --accent: #9b88d1;
+}
+
+.countdown-page {
+  max-width: 900px;
+}
+
+.countdown-page h1 {
+  margin: 16px 0 20px;
+}
+
+.event-card {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(160deg, white, var(--tint));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.event-card:active {
+  transform: scale(0.98);
+}
+
+.event-card.is-hero {
+  gap: 8px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  text-align: center;
+  justify-items: center;
+}
+
+.event-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.event-chip {
+  padding: 3px 10px;
+  color: white;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.03em;
+}
+
+.event-repeat {
+  color: var(--ink-muted);
+}
+
+.event-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.is-hero .event-title {
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+}
+
+.event-emoji {
+  margin-right: 0.35em;
+}
+
+.event-when {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.time-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 6px 0 0;
+}
+
+.is-hero .time-left {
+  flex-direction: column;
+  align-items: center;
+}
+
+.time-big {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.is-hero .time-big {
+  font-size: clamp(2.8rem, 13vw, 4.2rem);
+}
+
+.time-small {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.is-hero .time-small {
+  font-size: 1rem;
+}
+
+.time-left.is-past {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.event-notes {
+  margin: 8px 0 0;
+  max-width: 40ch;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  white-space: pre-line;
+}
+
+.countdown-list {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .countdown-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.countdown-past {
+  margin-top: 32px;
+}
+
+.countdown-past summary {
+  margin-bottom: 14px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.countdown-past .event-card {
+  opacity: 0.7;
+}
+
+/* Event form */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field-row .field input {
+  min-width: 0;
+}
+
+.check-field {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.check-field input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--pink-300);
+}
+
+.field-emoji input {
+  max-width: 120px;
+}

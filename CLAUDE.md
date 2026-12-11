@@ -86,7 +86,11 @@ Exactly two layouts: **iPhone** (primary for viewing and uploading) and **laptop
      earliest date taken but stays **editable** (photo dates can be wrong), then title,
      location and description.
 3. **Countdown**: events (birthdays, holidays, trips, anything); live countdowns, soonest
-   first; `repeats_yearly` events compute their next occurrence.
+   first; `repeats_yearly` events compute their next occurrence (Feb 29 → Feb 28).
+   Next event is a big hero card, the rest compact cards (2 columns on laptop). Big days
+   with small h/m/s ticking (under a day h/m/s go big). Category = pastel tint only,
+   emoji optional. Past one-time events go to a collapsed "Past events" section.
+   Add/edit at `/countdown/new`, `/countdown/:id/edit`.
 4. **Bucket list**: things to do together; check off, optionally link to the moment it became.
 5. **Map**: pins for moments with a location; tapping a pin opens the moment.
 6. **Manage**: add/edit/delete moments, photos, events, bucket items, messages (logged-in UI,
